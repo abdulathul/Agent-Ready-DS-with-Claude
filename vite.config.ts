@@ -42,7 +42,12 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["src/test/setup.ts"],
-    include: ["src/**/*.test.{ts,tsx}"],
+    include: ["src/**/*.test.{ts,tsx}", "examples/**/*.test.{ts,tsx}"],
+    // Examples import the package by name, like an app would.
+    alias: [
+      { find: /^@betterone\/ui\/icons$/, replacement: resolve(import.meta.dirname, "src/icons/index.ts") },
+      { find: /^@betterone\/ui$/, replacement: resolve(import.meta.dirname, "src/index.ts") },
+    ],
     css: false,
     passWithNoTests: true,
   },

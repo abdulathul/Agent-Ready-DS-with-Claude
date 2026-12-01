@@ -17,7 +17,12 @@
     "noEmit": true,
     "types": ["vite/client", "node", "vitest/globals", "@testing-library/jest-dom", "@figma/code-connect/figma-types"],
     "baseUrl": ".",
-    "paths": { "@/*": ["src/*"] }
+    "paths": {
+      "@/*": ["src/*"],
+      "@betterone/ui": ["src/index.ts"],
+      "@betterone/ui/icons": ["src/icons/index.ts"]
+    }
   },
-  "include": ["src", "scripts", ".storybook", "*.ts"]
+  "include": ["src", "scripts", ".storybook", "examples", "*.ts"],
+  "exclude": ["examples/*/dist"]
 }
