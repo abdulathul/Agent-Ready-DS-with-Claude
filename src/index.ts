@@ -33,3 +33,11 @@ export { Skeleton, type SkeletonProps } from "./components/skeleton";
 export { Spinner, type SpinnerProps } from "./components/spinner";
 export { Progress, type ProgressProps } from "./components/progress";
 export { Tooltip, TooltipProvider, type TooltipProps } from "./components/tooltip";
+
+// Overlays & menus
+export * from "./components/dialog";
+export * from "./components/alert-dialog";
+export * from "./components/sheet";
+export * from "./components/popover";
+export * from "./components/dropdown-menu";
+export * from "./components/command";

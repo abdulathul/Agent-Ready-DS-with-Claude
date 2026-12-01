@@ -33,3 +33,19 @@ export const menuItem = [
   "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-icon-sm",
 ].join(" ");
+
+/** Dimmed page behind modal overlays (Figma: colors/overlay). */
+export const overlayScrim =
+  "fixed inset-0 z-overlay bg-overlay/60 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0";
+
+/** Modal panel (Figma: Organisms/Dialog): background fill, border, radius xl, Shadow/xl, 24px padding. */
+export const modalPanel = [
+  "fixed left-1/2 top-1/2 z-modal flex w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4",
+  "rounded-xl border border-border bg-background p-6 text-foreground shadow-xl",
+  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+].join(" ");
+
+/** Enter/exit animation for floating panels (popover, menus). */
+export const floatingAnimation =
+  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95";
