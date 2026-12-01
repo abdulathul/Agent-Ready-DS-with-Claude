@@ -5,7 +5,7 @@
 
 @source "../";
 @source not "../**/*.stories.tsx";
-@source not "../**/*.figma.tsx";
+@source not "../**/*.figma.ts";
 @source not "../**/*.test.tsx";
 
 @layer base {

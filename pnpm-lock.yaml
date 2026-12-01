@@ -99,6 +99,9 @@ importers:
       storybook:
         specifier: 10.6.9
         version: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+      storybook-addon-pseudo-states:
+        specifier: 10.6.9
+        version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -3022,6 +3025,11 @@ packages:
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
+
+  storybook-addon-pseudo-states@10.6.9:
+    resolution: {integrity: sha512-fYyLF+5RK2InQHchH5R810lAwylfk4j3c9IMkcursL/jUX2EyuDeUggPtRut5zmLdOFj1klvbpQpLvy51o12SA==}
+    peerDependencies:
+      storybook: ^10.6.9
 
   storybook@10.6.9:
     resolution: {integrity: sha512-oHrKKrDqpvIgwo8631SlHR/20pSOKStm5PQ+SxXXjSanE+xnQwu0az+n7GaBCpNKOOzrgfiA+ML+o2TcwLAQ9g==}
@@ -6334,6 +6342,10 @@ snapshots:
   source-map@0.6.1: {}
 
   std-env@4.3.0: {}
+
+  storybook-addon-pseudo-states@10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)):
+    dependencies:
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
 
   storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1):
     dependencies:

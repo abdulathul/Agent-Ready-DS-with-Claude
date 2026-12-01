@@ -18,7 +18,7 @@ export default defineConfig({
     tailwindcss(),
     dts({
       include: ["src"],
-      exclude: ["src/**/*.stories.tsx", "src/**/*.test.tsx", "src/**/*.figma.tsx", "src/test"],
+      exclude: ["src/**/*.stories.tsx", "src/**/*.test.tsx", "src/**/*.figma.ts", "src/test"],
     }),
   ],
   resolve: { alias: { "@": resolve(import.meta.dirname, "src") } },
