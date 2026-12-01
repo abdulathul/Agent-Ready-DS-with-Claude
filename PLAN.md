@@ -90,7 +90,7 @@ src/components/button/{Button.tsx,Button.stories.tsx,Button.figma.ts,Button.test
    drops them in or approves download from fontshare.com), icon set. Commit.
 5. Button + Icon Button: shadcn base restyled, Figma props, stories for every variant × size × state,
    light/dark, tests, Code Connect files.
-   ⏸ **Stop 2:** Storybook vs Figma side-by-side in light and dark + the `Button.figma.tsx` file.
+   ⏸ **Stop 2:** Storybook vs Figma side-by-side in light and dark + the `Button.figma.ts` file.
 6. Batches (each: shadcn add → restyle → props from Figma → stories → tests → Code Connect → catalog
    row in CLAUDE.md → commit):
    - Form basics: Input, Label, Textarea, Field, Checkbox, Switch, Radio Group, Select, Badge
