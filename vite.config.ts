@@ -36,7 +36,7 @@ export default defineConfig({
       external,
       output: { assetFileNames: (info) => (info.names?.[0]?.endsWith(".css") ? "styles.css" : "assets/[name][extname]") },
     },
-    sourcemap: true,
+    sourcemap: false, // dist/ is committed for GitHub installs; keep it small and diff-friendly
   },
   test: {
     environment: "jsdom",

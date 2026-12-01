@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Tokens match the Figma snapshot
+        run: pnpm tokens:check
+      - name: AGENTS.md matches CLAUDE.md
+        run: pnpm docs:agents:check
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - name: Tests (incl. accessibility checks)
+        run: pnpm test
+      - name: Code Connect templates parse
+        run: pnpm figma:parse
+      - run: pnpm build
+      - name: Committed dist/ is up to date (apps install it straight from GitHub)
+        run: git diff --exit-code -- dist
+      - name: Storybook builds
+        run: pnpm build-storybook --quiet

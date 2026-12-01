@@ -17,20 +17,33 @@ Read this file before building any UI with this library, and before changing the
 ## 1. Using the library in an app
 
 ```bash
-npm install github:abdulathul/Agent-Ready-DS-with-Claude
+npm install github:abdulathul/Agent-Ready-DS-with-Claude   # builds itself on install
 ```
 
 ```tsx
 // once, at the app root
-import "@betterone/ui/styles.css";            // tokens, Tailwind theme, bundled fonts
-import { ThemeProvider } from "@betterone/ui";
+import "@betterone/ui/styles.css";                 // tokens, components' styles, bundled fonts
+import { ThemeProvider, Toaster, TooltipProvider } from "@betterone/ui";
 
-<ThemeProvider defaultTheme="dark">{/* app */}</ThemeProvider>;
+<ThemeProvider defaultTheme="dark">
+  <TooltipProvider>{/* app */}</TooltipProvider>
+  <Toaster />
+</ThemeProvider>;
 
 // anywhere
-import { Button } from "@betterone/ui";
+import { Button, Field, Input, toast } from "@betterone/ui";
 import { Icon } from "@betterone/ui/icons";
 ```
+
+**App already runs Tailwind v4?** Don't import `styles.css`; in the app's CSS do:
+
+```css
+@import "tailwindcss";
+@import "@betterone/ui/theme.css";                 /* Gaga DS tokens + theme + fonts */
+@source "../node_modules/@betterone/ui/dist";       /* so Tailwind sees the components' classes */
+```
+
+Then the app's own markup can use the same utilities (`bg-card`, `type-heading-h2`, `h-control-md` …).
 
 ### Hard rules (do not break these)
 1. **Use library components first.** Before writing any button, input, dialog, menu, card, etc.,
@@ -155,11 +168,15 @@ pnpm storybook     # catalog at http://localhost:6006
 pnpm test          # unit + story tests with accessibility checks
 pnpm typecheck && pnpm lint
 pnpm build         # dist/
-pnpm tokens        # regenerate tokens.css from tokens/figma-variables.json
+pnpm tokens        # regenerate generated CSS from tokens/figma-variables.json
+pnpm docs:agents   # regenerate AGENTS.md from this file (run after editing CLAUDE.md)
+pnpm check        # everything CI runs
 ```
 
 ### Adding or changing a component — checklist
-1. Start from the shadcn version (`pnpm dlx shadcn@latest add <name>`), then restyle it to tokens.
+1. Start from the shadcn/ui source for that component (copy it from ui.shadcn.com — **don't run the
+   shadcn CLI**, it rewrites the stylesheet), then restyle it with tokens and the recipes in
+   `src/lib/styles.ts`. Read the Figma component's spec first (Figma MCP) and match it exactly.
 2. Props follow section 2 exactly; read the Figma component's properties first (Figma MCP).
 3. Folder `src/components/<name>/` with `<Name>.tsx`, `<Name>.stories.tsx`
    (every variant × size × state, light and dark — copy the `AllVariants`/`LightAndDark` pattern
@@ -168,10 +185,16 @@ pnpm tokens        # regenerate tokens.css from tokens/figma-variables.json
    resolve nested icons with `getInstanceSwap(...).executeTemplate()`), `index.ts`;
    export from `src/index.ts`. Run `pnpm figma:parse` to validate.
 4. JSDoc on the component (copy the Figma description) and on every prop.
-5. Add a row to the catalog above.
-6. `pnpm typecheck && pnpm lint && pnpm test && npx figma connect parse` must pass. Commit.
+5. Add a row to the catalog, run `pnpm docs:agents`, then `pnpm check` must pass.
+6. `pnpm build` and commit `dist/` with the change (apps install the committed build from GitHub).
+
+### When Figma tokens change
+1. Re-export the variables, text styles and effect styles from Figma (Figma MCP, read-only) into
+   `tokens/figma-variables.json`, keeping its format (see `source.format` in the file).
+2. `pnpm tokens` to regenerate the CSS, then look at Storybook in light and dark.
+3. `pnpm check`, commit with a message that lists what changed.
 
 ### Never
-- Never edit `src/styles/tokens.css` by hand.
+- Never edit `src/styles/generated/*` or `AGENTS.md` by hand (both are generated).
 - Never push to GitHub or run `figma connect publish` — the owner does sign-ins and publishing.
 - Never handle passwords, API keys or tokens.

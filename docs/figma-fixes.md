@@ -144,3 +144,15 @@ Format: what it is. Use when… Don't use when…
 - `sidebar-*` — Same roles as the main tokens, scoped to the sidebar so it can differ.
 - `font/family/display` — Tanker, brand moments only (hero, logo-like headings). Never body text.
 - `size/control-*` — Control heights; change per Layout mode (touch vs desktop).
+
+## Applied after Stop 1 (approved 2026-12-01)
+- **Contrast:** new primitives `brand/mint-700` `#1c7356` and `brand/mint-600` `#24936e`; new semantic
+  `colors/link` (light mint-700, dark mint, `var(--link)`); light-mode `ring` and `sidebar-ring` → mint-600.
+  Link-variant Button text (12 variants) and the Toast "Undo" action now use `link`.
+- **Chat Bubble / Message padding:** 12 × 8, bound to `spacing/3` / `spacing/2` (28 values).
+- **Code text:** stays 13px (`Code/Default`).
+- **Descriptions:** all 96 component descriptions and 28 variable descriptions written into Figma.
+- **Code syntax:** `stroke/width/medium` → `var(--stroke-medium)`.
+- **Icon Button:** the 12 Secondary variants' icons are now linked to the `Icon` swap property.
+
+Still for you in Figma: **publish the library** so the changes reach files that use it.
