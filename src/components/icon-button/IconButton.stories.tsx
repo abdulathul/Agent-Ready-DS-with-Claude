@@ -26,7 +26,7 @@ export const Playground: Story = {};
 
 function Matrix() {
   return (
-    <div className="grid grid-cols-[auto_repeat(4,4rem)] items-center gap-x-4 gap-y-3 bg-background p-6 text-foreground">
+    <div className="grid grid-cols-[auto_repeat(4,4rem)] items-center gap-x-4 gap-y-3 bg-background p-6 text-foreground [&_button]:transition-none">
       <span />
       {states.map((s) => (
         <span key={s} className="type-caption-default text-muted-foreground">{s}</span>

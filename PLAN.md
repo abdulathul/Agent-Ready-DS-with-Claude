@@ -59,7 +59,7 @@ Mobile/Tablet/Desktop modes (control-md 44px touch / 36px desktop). 13 text styl
   `leadingIcon?: ReactNode`), variant values lowercased (`Variant=Default` → `variant="default"`,
   `Size=md` → `size="md"`, md default). `State` is not a prop: Hover/Focus are CSS states,
   Disabled → `disabled`. Text properties (`Label`) → `children`. Booleans → boolean props.
-- **Code Connect:** `@figma/code-connect`; one `Component.figma.tsx` beside each component, mapping
+- **Code Connect:** `@figma/code-connect`; one `Component.figma.ts` (Code Connect v2 template) beside each component, mapping
   every Figma property; `figma.config.json` at root. Validate locally with `figma connect parse`;
   **the user runs `figma connect publish`** with their own token.
 - **Agent docs:** `CLAUDE.md` (full instructions) + `AGENTS.md` (same content for other agents),
@@ -74,7 +74,7 @@ tokens/figma-variables.json          scripts/build-tokens.ts
 src/index.ts                          src/styles/{tokens.css,theme.css,fonts.css,index.css}
 src/fonts/tanker/*.woff2              src/lib/utils.ts (cn)    src/theme/ThemeProvider.tsx
 src/icons/{index.ts,Icon.tsx}         (54 curated Phosphor icons)
-src/components/button/{Button.tsx,Button.stories.tsx,Button.figma.tsx,Button.test.tsx,index.ts}
+src/components/button/{Button.tsx,Button.stories.tsx,Button.figma.ts,Button.test.tsx,index.ts}
 .storybook/{main.ts,preview.tsx}      .github/workflows/ci.yml
 ```
 
@@ -107,5 +107,5 @@ src/components/button/{Button.tsx,Button.stories.tsx,Button.figma.tsx,Button.tes
   failures must be zero once P0-2 is applied).
 - `pnpm build` produces `dist/` with ESM + types + CSS; a scratch app installs the local tarball and renders Button.
 - `pnpm storybook`: every component in light/dark; screenshots compared against Figma via `get_screenshot`.
-- `npx figma connect parse` validates every `.figma.tsx` without publishing.
+- `npx figma connect parse` validates every `.figma.ts` without publishing.
 - `node scripts/build-tokens.ts --check` fails if tokens.css drifts from the Figma snapshot.

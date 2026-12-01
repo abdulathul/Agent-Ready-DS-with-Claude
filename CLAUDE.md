@@ -84,13 +84,22 @@ Source of truth: Figma variables → `tokens/figma-variables.json` (snapshot) �
 - **Spacing:** Tailwind's default 4px scale (`p-2` = 8px, `gap-4` = 16px), matching Figma `spacing/*`.
 - **Radius:** `rounded-sm` 6 · `rounded-md` 8 · `rounded-lg` 10 · `rounded-xl` 14 · `rounded-2xl` 18 ·
   `rounded-3xl` 22 · `rounded-4xl` 26 · `rounded-full`.
-- **Type:** fonts `font-sans` (Inter, body), `font-heading` (Geist), `font-display` (Tanker, brand only),
-  `font-mono` (JetBrains Mono). Sizes `text-xs`…`text-6xl` carry their line heights.
-  Prefer the text-style classes that mirror Figma text styles (`text-style-h1`, `text-style-body` …,
-  listed in `src/styles/theme.css`).
-- **Control sizes:** `h-control-sm|md|lg` — 40/44/48px on touch layouts, 32/36/40px from 1024px up.
-- **Icon sizes:** `xs` 12 · `sm` 16 · `md` 20 · `lg` 24.
+- **Only Gaga DS colors exist.** Tailwind's default palette is removed, so `bg-blue-500`,
+  `text-gray-600` etc. produce nothing. Extra colors beyond shadcn: `primary-hover`, `link`,
+  `success*`, `warning*`, `info*`, `*-muted`, `overlay`, `destructive-foreground`.
+- **Text styles:** one class per Figma text style — use these instead of combining size/weight classes:
+  `type-heading-h1…h4`, `type-body-large`, `type-body-default`, `type-body-default-medium`,
+  `type-body-small`, `type-label-medium`, `type-label-semibold`, `type-caption-default`,
+  `type-caption-regular`, `type-code-default`, `type-brand-large`, `type-brand-default`.
+- **Fonts:** `font-sans` (Inter, body), `font-heading` (Geist), `font-display` (Tanker, brand only —
+  falls back to Geist until the Tanker files are added), `font-mono` (JetBrains Mono).
+  Sizes `text-xs`…`text-6xl` carry their line heights.
+- **Control sizes:** `h-control-sm|md|lg` (also `size-`, `min-h-`) — 40/44/48px on touch layouts,
+  32/36/40px from 1024px up. `min-h-touch-target` = 44px.
+- **Icon sizes:** `size-icon-xs|sm|md|lg` = 12/16/20/24px.
 - **Shadows:** `shadow-xs` … `shadow-2xl`. **Z-index:** `z-dropdown`, `z-modal`, `z-popover`, `z-toast` …
+- **Generated files:** `src/styles/generated/tokens.css` and `theme.css` come from
+  `tokens/figma-variables.json` via `pnpm tokens`. `cn()` (from `@betterone/ui`) knows `type-*` and `z-*`.
 
 ---
 
@@ -98,7 +107,10 @@ Source of truth: Figma variables → `tokens/figma-variables.json` (snapshot) �
 
 | Component | Import | Figma | Use for | Don't use for | Status |
 |---|---|---|---|---|---|
-| _(filled in as components are built)_ | | | | | |
+| `Button` | `@betterone/ui` | [Atoms/Button](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=8-434) | Actions. `variant`: default (one main action per view), secondary, outline (neutral/Cancel), ghost (dense UI), destructive, link. `size` sm/md/lg. `leadingIcon`/`trailingIcon`. `asChild` + `<a>` for navigation | Icon-only actions (use IconButton) | ✅ built |
+| `IconButton` | `@betterone/ui` | [Atoms/Icon Button](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=8-579) | Square icon-only action in toolbars/rows. **`aria-label` required.** Same variants minus link | Actions that need words | ✅ built |
+| `Icon` | `@betterone/ui/icons` | [Iconography](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=4-126) | The 54 curated Phosphor icons: `<Icon name="plus" size="sm" />`. `name` is type-checked | Icons outside the set (ask first) | ✅ built |
+| `ThemeProvider`, `useTheme` | `@betterone/ui` | — | Wrap the app once; `defaultTheme="dark"` | — | ✅ built |
 
 ---
 
@@ -117,8 +129,11 @@ pnpm tokens        # regenerate tokens.css from tokens/figma-variables.json
 1. Start from the shadcn version (`pnpm dlx shadcn@latest add <name>`), then restyle it to tokens.
 2. Props follow section 2 exactly; read the Figma component's properties first (Figma MCP).
 3. Folder `src/components/<name>/` with `<Name>.tsx`, `<Name>.stories.tsx`
-   (every variant × size × state, light and dark), `<Name>.test.tsx`, `<Name>.figma.tsx`
-   (Code Connect, maps every Figma property), `index.ts`; export from `src/index.ts`.
+   (every variant × size × state, light and dark — copy the `AllVariants`/`LightAndDark` pattern
+   from Button), `<Name>.test.tsx` (behaviour + axe), `<Name>.figma.ts` (Code Connect **v2 template**,
+   `figma.code` tagged template — not `.figma.tsx`/`figma.connect`; map every Figma property,
+   resolve nested icons with `getInstanceSwap(...).executeTemplate()`), `index.ts`;
+   export from `src/index.ts`. Run `pnpm figma:parse` to validate.
 4. JSDoc on the component (copy the Figma description) and on every prop.
 5. Add a row to the catalog above.
 6. `pnpm typecheck && pnpm lint && pnpm test && npx figma connect parse` must pass. Commit.

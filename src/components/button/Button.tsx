@@ -13,7 +13,7 @@ export const buttonVariants = cva(
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md",
     "transition-colors select-none cursor-pointer",
     // Focus: 2px ring outside the control (Figma State=Focus). Full strength for visibility.
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring",
+    "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring",
     // Disabled: 50% opacity (Figma State=Disabled).
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
