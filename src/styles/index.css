@@ -1,3 +1,24 @@
-/* Entry stylesheet shipped as @betterone/ui/styles.css. Theme tokens arrive after Stop 1. */
+/* @betterone/ui/styles.css — import once at the app root. Fonts load via fonts.css (added at build). */
 @import "tailwindcss";
+@import "./generated/tokens.css";
+@import "./generated/theme.css";
+
 @source "../";
+@source not "../**/*.stories.tsx";
+@source not "../**/*.figma.tsx";
+@source not "../**/*.test.tsx";
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
