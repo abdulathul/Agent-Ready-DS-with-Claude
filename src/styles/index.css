@@ -1,0 +1,3 @@
+/* Entry stylesheet shipped as @betterone/ui/styles.css. Theme tokens arrive after Stop 1. */
+@import "tailwindcss";
+@source "../";

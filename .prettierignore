@@ -1,0 +1,4 @@
+dist
+storybook-static
+pnpm-lock.yaml
+tokens/figma-variables.json
