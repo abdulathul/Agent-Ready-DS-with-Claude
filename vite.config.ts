@@ -26,6 +26,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: resolve(import.meta.dirname, "src/index.ts"),
+        icons: resolve(import.meta.dirname, "src/icons/index.ts"),
         styles: resolve(import.meta.dirname, "src/styles/index.css"),
       },
       formats: ["es"],
