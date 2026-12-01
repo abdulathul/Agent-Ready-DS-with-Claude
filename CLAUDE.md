@@ -8,8 +8,9 @@ catalogued in Storybook. Every component is linked to its Figma component with C
 Read this file before building any UI with this library, and before changing the library itself.
 `PLAN.md` holds the build plan and the decisions behind it.
 
-> Status: under construction. The **Component catalog** below lists what exists today.
-> If a component is not listed as built, do not import it — it does not exist yet.
+> Status: first release (v0.1). The **Component catalog** below lists every component that exists.
+> If a component is not listed, do not import it — it does not exist yet. Product components
+> (POS, Inventory, Store, Chat) will live in a separate package, `@betterone/product`.
 
 ---
 
@@ -134,6 +135,15 @@ Source of truth: Figma variables → `tokens/figma-variables.json` (snapshot) �
 | `Popover` (+ `PopoverTrigger`, `PopoverContent`, `PopoverTitle`, `PopoverDescription`) | `@betterone/ui` | [Molecules/Popover](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=14-591) | Small interactive panel anchored to a trigger | Plain hints (Tooltip), action lists (DropdownMenu) | ✅ built |
 | `DropdownMenu` (+ `…Trigger`, `…Content`, `…Item` with `icon`/`shortcut`/`variant`, `…Label`, `…Separator`, `…CheckboxItem`, `…Group`) | `@betterone/ui` | [Molecules/Dropdown Menu](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=11-191) | Actions from a button ("More", row actions) | Choosing a form value (Select) | ✅ built |
 | `Command`, `CommandDialog` (+ `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem` with `icon`/`shortcut`, `CommandSeparator`) | `@betterone/ui` | [Organisms/Command](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=15-92) | Searchable ⌘K palette | Simple lists (DropdownMenu) | ✅ built |
+| `Card` (+ `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) | `@betterone/ui` | [Molecules/Card](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-161) | Group related content + actions (dashboard panels, settings sections) | Page layout columns, single metrics (KPI Card, later) | ✅ built |
+| `Tabs` (+ `TabsList`, `TabsTrigger`, `TabsContent`) | `@betterone/ui` | [Molecules/Tabs](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=10-36) | Switch views of the same page | Page navigation (Sidebar, Breadcrumb) | ✅ built |
+| `Table` (+ `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`) | `@betterone/ui` | [Molecules/Table](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=127-197) | Tabular data; selected row = `data-state="selected"`; right-align numbers | Layout grids | ✅ built |
+| `Accordion` (+ `AccordionItem`, `AccordionTrigger`, `AccordionContent`) | `@betterone/ui` | [Molecules/Accordion](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=15-24) | FAQs, long settings | Content users always need | ✅ built |
+| `Breadcrumb` (+ `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`) | `@betterone/ui` | [Molecules/Breadcrumb](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=12-73) | Show location in the hierarchy | Primary navigation | ✅ built |
+| `Pagination` (+ `PaginationContent`, `PaginationItem`, `PaginationLink isActive`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`) | `@betterone/ui` | [Molecules/Pagination](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=14-551) | Pages of a long list/table | Infinite feeds | ✅ built |
+| `Sidebar` (+ `SidebarHeader`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton icon/active/count/asChild`, `SidebarFooter`) | `@betterone/ui` | [Organisms/Sidebar](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=12-23) | App's main navigation; on small screens put it in `<Sheet side="left">` | In-page sections (Tabs) | ✅ built |
+| `Avatar` | `@betterone/ui` | [Atoms/Avatar](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=13-8) | Person picture or `initials`; `size` sm/md/lg; `alt` required | Logos, product images | ✅ built |
+| `Separator` | `@betterone/ui` | [Atoms/Separator](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=11-190) | Thin divider, horizontal or vertical | Spacing (use gap) | ✅ built |
 
 ---
 
