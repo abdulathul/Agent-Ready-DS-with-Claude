@@ -1,4 +1,5 @@
-/* Storybook only: the library stylesheet plus classes used by stories (kept out of the package). */
-@import "../src/styles/index.css";
+/* Storybook only: the same foundation, plus classes used by stories (kept out of the package). */
+@import "tailwindcss" source(none);
+@import "../src/styles/foundation.css";
 @import "../src/styles/fonts.css";
-@source "../src/**/*.stories.tsx";
+@source "../src";

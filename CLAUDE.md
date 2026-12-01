@@ -98,6 +98,7 @@ Source of truth: Figma variables → `tokens/figma-variables.json` (snapshot) �
   32/36/40px from 1024px up. `min-h-touch-target` = 44px.
 - **Icon sizes:** `size-icon-xs|sm|md|lg` = 12/16/20/24px.
 - **Shadows:** `shadow-xs` … `shadow-2xl`. **Z-index:** `z-dropdown`, `z-modal`, `z-popover`, `z-toast` …
+- **Shared recipes:** `src/lib/styles.ts` (`focusRing`, `fieldControl`, `popoverPanel`, `menuItem`) — reuse them in new components so everything matches.
 - **Generated files:** `src/styles/generated/tokens.css` and `theme.css` come from
   `tokens/figma-variables.json` via `pnpm tokens`. `cn()` (from `@betterone/ui`) knows `type-*` and `z-*`.
 
@@ -111,6 +112,16 @@ Source of truth: Figma variables → `tokens/figma-variables.json` (snapshot) �
 | `IconButton` | `@betterone/ui` | [Atoms/Icon Button](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=8-579) | Square icon-only action in toolbars/rows. **`aria-label` required.** Same variants minus link | Actions that need words | ✅ built |
 | `Icon` | `@betterone/ui/icons` | [Iconography](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=4-126) | The 54 curated Phosphor icons: `<Icon name="plus" size="sm" />`. `name` is type-checked | Icons outside the set (ask first) | ✅ built |
 | `ThemeProvider`, `useTheme` | `@betterone/ui` | — | Wrap the app once; `defaultTheme="dark"` | — | ✅ built |
+| `Field` | `@betterone/ui` | [Molecules/Field](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-110) | Wrap **every** form control: `label`, `hint`, `error`, `disabled`, `required`; wires ids and aria for you | Settings toggles (SwitchField) | ✅ built |
+| `Input` | `@betterone/ui` | [Atoms/Input](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-26) | Short free text. Error = `aria-invalid` (Field sets it) | Multi-line (Textarea), fixed options (Select) | ✅ built |
+| `Textarea` | `@betterone/ui` | [Atoms/Textarea](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-76) | Notes, comments, descriptions | Single values | ✅ built |
+| `Label` | `@betterone/ui` | [Atoms/Label](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-90) | Naming one control (`htmlFor`) when not using Field | Headings, body text | ✅ built |
+| `Select` (+ `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator`) | `@betterone/ui` | [Atoms/Select](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-59) | Pick one of 5–15 known values | < 5 options (RadioGroup), actions (DropdownMenu) | ✅ built |
+| `Checkbox` | `@betterone/ui` | [Atoms/Checkbox](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-247) | Independent options in submitted forms; `checked="indeterminate"` for select-all | Instant on/off (Switch), one-of-many (RadioGroup) | ✅ built |
+| `Switch` | `@betterone/ui` | [Atoms/Switch](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-219) | On/off that applies immediately. Needs a label | Choices that need Save (Checkbox) | ✅ built |
+| `SwitchField` | `@betterone/ui` | [Molecules/Switch Field](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-261) | Settings row: `title`, `description` + switch | — | ✅ built |
+| `RadioGroup`, `RadioGroupItem` | `@betterone/ui` | [Molecules/Radio Group](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=166-2043) | One of 2–5 visible options; item takes `label` | Many options (Select) | ✅ built |
+| `Badge` | `@betterone/ui` | [Atoms/Badge](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-156) | Short status: `variant` default/secondary/outline/destructive/success/warning/info, optional `icon` | Filters (Chip), counts in nav | ✅ built |
 
 ---
 

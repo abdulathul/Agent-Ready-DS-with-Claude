@@ -1,0 +1,19 @@
+/* Gaga DS foundation: tokens, Tailwind theme and base styles. No Tailwind import and no
+ * source scanning here — entry files (index.css, .storybook/storybook.css) decide those. */
+@import "./generated/tokens.css";
+@import "./generated/theme.css";
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

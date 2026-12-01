@@ -1,24 +1,12 @@
-/* @betterone/ui/styles.css — import once at the app root. Fonts load via fonts.css (added at build). */
-@import "tailwindcss";
-@import "./generated/tokens.css";
-@import "./generated/theme.css";
+/* @betterone/ui/styles.css — import once at the app root. Fonts load via fonts.css (linked at build).
+ * Classes are generated only from the library's own components. */
+@import "tailwindcss" source(none);
+@import "./foundation.css";
 
-@source "../";
+@source "../components";
+@source "../icons";
+@source "../lib";
+@source "../theme";
 @source not "../**/*.stories.tsx";
 @source not "../**/*.figma.ts";
 @source not "../**/*.test.tsx";
-
-@layer base {
-  *,
-  ::before,
-  ::after {
-    border-color: var(--color-border);
-  }
-  html {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-}

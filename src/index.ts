@@ -5,3 +5,23 @@ export { ThemeProvider, useTheme, type Theme, type ResolvedTheme, type ThemeProv
 
 export { Button, buttonVariants, type ButtonProps } from "./components/button";
 export { IconButton, type IconButtonProps } from "./components/icon-button";
+
+// Form basics
+export { Label, type LabelProps } from "./components/label";
+export { Input, type InputProps } from "./components/input";
+export { Textarea, type TextareaProps } from "./components/textarea";
+export { Field, type FieldProps } from "./components/field";
+export { Checkbox, type CheckboxProps } from "./components/checkbox";
+export { Switch, SwitchField, type SwitchProps, type SwitchFieldProps } from "./components/switch";
+export { RadioGroup, RadioGroupItem, type RadioGroupProps, type RadioGroupItemProps } from "./components/radio-group";
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "./components/select";
+export { Badge, badgeVariants, type BadgeProps } from "./components/badge";
