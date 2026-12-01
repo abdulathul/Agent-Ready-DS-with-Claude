@@ -122,6 +122,12 @@ Source of truth: Figma variables → `tokens/figma-variables.json` (snapshot) �
 | `SwitchField` | `@betterone/ui` | [Molecules/Switch Field](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-261) | Settings row: `title`, `description` + switch | — | ✅ built |
 | `RadioGroup`, `RadioGroupItem` | `@betterone/ui` | [Molecules/Radio Group](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=166-2043) | One of 2–5 visible options; item takes `label` | Many options (Select) | ✅ built |
 | `Badge` | `@betterone/ui` | [Atoms/Badge](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=9-156) | Short status: `variant` default/secondary/outline/destructive/success/warning/info, optional `icon` | Filters (Chip), counts in nav | ✅ built |
+| `Alert` | `@betterone/ui` | [Molecules/Alert](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=11-260) | Inline condition message: `variant` default/destructive/success/warning/info, `title`, `description` | Transient confirmations (toast) | ✅ built |
+| `Toaster` + `toast` | `@betterone/ui` | [Molecules/Toast](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=11-276) | Render `<Toaster />` once at the root; then `toast.success/error/info(message, { action })` after actions | Errors the user must fix (Alert, Field error) | ✅ built |
+| `Skeleton` | `@betterone/ui` | [Atoms/Skeleton](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=15-59) | Loading placeholders: `shape` line/line-short/circle/rectangle; size with w-/h- | Actions in progress (Spinner) | ✅ built |
+| `Spinner` | `@betterone/ui` | [Atoms/Spinner](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=148-9) | Action in progress; `size` sm/md/lg; inherits text color (e.g. inside a Button) | Known % (Progress), content loading (Skeleton) | ✅ built |
+| `Progress` | `@betterone/ui` | [Atoms/Progress](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=13-24) | Known percentage, `value` 0–100 (turns success at 100); needs `aria-label` | Unknown duration (Spinner) | ✅ built |
+| `Tooltip` | `@betterone/ui` | [Atoms/Tooltip](https://www.figma.com/design/6LZ8qUS1taVJUP5x5q3KMk/Gaga_DS?node-id=14-590) | Plain-text hint on hover/focus: `<Tooltip content="…"><Button/></Tooltip>` | Essential info, interactive content (Popover) | ✅ built |
 
 ---
 

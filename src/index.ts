@@ -25,3 +25,11 @@ export {
   SelectValue,
 } from "./components/select";
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge";
+
+// Feedback
+export { Alert, type AlertProps } from "./components/alert";
+export { Toaster, toast } from "./components/toast";
+export { Skeleton, type SkeletonProps } from "./components/skeleton";
+export { Spinner, type SpinnerProps } from "./components/spinner";
+export { Progress, type ProgressProps } from "./components/progress";
+export { Tooltip, TooltipProvider, type TooltipProps } from "./components/tooltip";

@@ -2,6 +2,7 @@
  * source scanning here — entry files (index.css, .storybook/storybook.css) decide those. */
 @import "./generated/tokens.css";
 @import "./generated/theme.css";
+@import "tw-animate-css"; /* enter/exit animations for overlays (animate-in, fade-in-0, zoom-in-95…) */
 
 @layer base {
   *,

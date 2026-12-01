@@ -73,6 +73,11 @@ export function ThemeProvider({ children, defaultTheme = "dark", storageKey = "b
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
+/** Like `useTheme`, but returns `null` outside a ThemeProvider (for components that adapt if present). */
+export function useOptionalTheme(): ThemeContextValue | null {
+  return useContext(ThemeContext);
+}
+
 /** Read or change the current theme. Must be used inside `ThemeProvider`. */
 export function useTheme(): ThemeContextValue {
   const ctx = useContext(ThemeContext);
