@@ -13,3 +13,4 @@
 @source not "../../../src/**/*.stories.tsx";
 @source not "../../../src/**/*.figma.ts";
 @source "./";
+@source "../../shared";

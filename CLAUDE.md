@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # @betterone/ui — instructions for agents
 
 This repository is the code version of the **Gaga DS** Figma design system
@@ -165,13 +169,24 @@ Source of truth: Figma variables → `tokens/figma-variables.json` (snapshot) �
 ```bash
 pnpm install
 pnpm storybook     # catalog at http://localhost:6006
-pnpm test          # unit + story tests with accessibility checks
+pnpm test          # Vitest (jsdom): src/**/*.test.tsx and examples/**/*.test.tsx, with axe checks
 pnpm typecheck && pnpm lint
 pnpm build         # dist/
 pnpm tokens        # regenerate generated CSS from tokens/figma-variables.json
 pnpm docs:agents   # regenerate AGENTS.md from this file (run after editing CLAUDE.md)
-pnpm check        # everything CI runs
+pnpm check        # everything CI runs (CI also runs pnpm build, build-storybook and checks dist/ is unchanged)
+
+pnpm vitest run src/components/button                 # one folder or file
+pnpm vitest run examples/store-home -t "Checkout"     # tests whose name matches
 ```
+
+- **`dist/` is committed** (apps install straight from GitHub). CI fails with `git diff --exit-code -- dist`
+  if `src/` changed without `pnpm build`. Example apps are not part of `dist/`.
+- Test setup lives in `src/test/setup.ts` (jest-dom, vitest-axe matchers, jsdom stubs for Radix).
+  Stories are not run as tests; `.storybook/preview.tsx` switches `data-theme` for light/dark.
+- When an open `Dialog`/`Sheet` hides the page from assistive tech, query behind it with
+  `{ hidden: true }`. `IconButton asChild` slots the *icon*, so it can't wrap a link — use
+  `Button asChild` with `size-control-md px-0` for icon-only links.
 
 ### Adding or changing a component — checklist
 1. Start from the shadcn/ui source for that component (copy it from ui.shadcn.com — **don't run the
@@ -193,6 +208,31 @@ pnpm check        # everything CI runs
    `tokens/figma-variables.json`, keeping its format (see `source.format` in the file).
 2. `pnpm tokens` to regenerate the CSS, then look at Storybook in light and dark.
 3. `pnpm check`, commit with a message that lists what changed.
+
+### Example apps (`examples/`)
+Full screens built from the Figma file using only this library — the reference for composing it,
+and the seed of `@betterone/product`. Not published in the package.
+
+```bash
+pnpm example:dashboard   # Inventory back office, http://localhost:5180
+pnpm example:store       # Shwe Mart storefront,  http://localhost:5181
+```
+
+- Each app imports `@betterone/ui` by name; the alias points at `src/` (each app's `vite.config.ts`,
+  the root `tsconfig.json` paths, and `test.alias` in the root `vite.config.ts`), so library edits
+  show up live. Each app's `src/index.css` scans `src/components` etc. the way a consuming app would.
+- `examples/shared/catalog.ts` is the one product/stock source both apps read (one `stockStatus`
+  rule); `examples/shared/links.ts` holds cross-app URLs (`VITE_STORE_URL`, `VITE_INVENTORY_URL`).
+  `examples/shared/catalog.test.ts` fails if the apps stop agreeing.
+- Routing is by `window.location.pathname` in each `App.tsx` with plain `<a href>` links (Vite serves
+  `index.html` for every path). Inventory: `/`, `/items?item=SKU`, `/orders`, `/orders/checkout`
+  (POS steps use `history.pushState`). Store: `/`, `/checkout` (cart in `localStorage`).
+- Data and saves are mocks (`fetchDashboard`, `saveItem`, `completeSale`, `submitOrder`) — swap for real APIs.
+- Feedback (`examples/shared/feedback.tsx`, in the Inventory top bar, POS "⋯" menu and Store footer)
+  POSTs JSON to `VITE_FEEDBACK_URL` (2xx = received). Unset: dev logs the report to the console;
+  production builds hide the button.
+- Product pieces (KPI card, POS item card, cart panel…) live in each app's `components/`; Figma marks
+  them "Part of @betterone/product". Don't add them to `src/` unless asked.
 
 ### Never
 - Never edit `src/styles/generated/*` or `AGENTS.md` by hand (both are generated).

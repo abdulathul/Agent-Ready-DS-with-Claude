@@ -55,6 +55,7 @@ pnpm storybook        # the catalog, http://localhost:6006 (theme switch in the 
 pnpm check            # tokens, docs, types, lint, tests (with accessibility checks), Code Connect
 pnpm build            # dist/
 pnpm example:dashboard  # Inventory dashboard example app (Figma 29:3363), http://localhost:5180
+pnpm example:store      # Store home page example (Figma 29:3390), http://localhost:5181
 ```
 
 | Path | What |
@@ -64,6 +65,7 @@ pnpm example:dashboard  # Inventory dashboard example app (Figma 29:3363), http:
 | `src/components/<name>/` | Component, stories, tests, Code Connect template |
 | `src/icons/` | Curated icon set (`<Icon name="…" />`) |
 | `examples/inventory-dashboard/` | Full dashboard screen built only from library components |
+| `examples/store-home/` | Storefront home page built only from library components |
 | `docs/` | Figma audit/fixes, theme mapping table, comparison screenshots |
 | `PLAN.md` | The build plan and decisions |
 

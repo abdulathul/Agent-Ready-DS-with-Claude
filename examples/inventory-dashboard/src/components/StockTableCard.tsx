@@ -37,6 +37,7 @@ import {
 import { Icon } from "@betterone/ui/icons";
 import { ITEM_GROUPS, STOCK_STATUS_LABEL, stockStatus, type StockItem, type StockStatus } from "../data/dashboard";
 import { formatKs, pageRange } from "../lib/format";
+import { storeProductUrl } from "../../../shared/links";
 
 const STATUS_BADGE: Record<StockStatus, "success" | "warning" | "destructive"> = {
   "in-stock": "success",
@@ -54,6 +55,12 @@ export interface StockTableCardProps {
   /** Called with the selected items, or every filtered item when nothing is selected. */
   onExport?: (items: StockItem[]) => void;
   onItemAction?: (action: ItemAction, item: StockItem) => void;
+  /** Makes each item name a link, e.g. to its detail view. */
+  itemHref?: (item: StockItem) => string;
+  /** Opens an item in place instead of following `itemHref` (plain left click only). */
+  onOpenItem?: (item: StockItem) => void;
+  /** Card title. @default "Items" */
+  title?: string;
 }
 
 /**
@@ -61,7 +68,7 @@ export interface StockTableCardProps {
  * (Figma: Organisms/Stock Table Card = Molecules/Toolbar + Stock Table Rows + Pagination).
  * Search matches name or item code; press "/" anywhere to jump to it.
  */
-export function StockTableCard({ items, pageSize = 5, onAddItem, onExport, onItemAction }: StockTableCardProps) {
+export function StockTableCard({ items, pageSize = 5, onAddItem, onExport, onItemAction, itemHref, onOpenItem, title = "Items" }: StockTableCardProps) {
   const searchId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -129,7 +136,7 @@ export function StockTableCard({ items, pageSize = 5, onAddItem, onExport, onIte
   return (
     <Card className="gap-4 p-5">
       <CardHeader className="gap-1">
-        <CardTitle>Items</CardTitle>
+        <CardTitle>{title}</CardTitle>
         <CardDescription>Manage products, stock levels and prices.</CardDescription>
       </CardHeader>
 
@@ -253,7 +260,21 @@ export function StockTableCard({ items, pageSize = 5, onAddItem, onExport, onIte
                         <Icon name="package" />
                       </div>
                       <div className="flex min-w-0 flex-col">
-                        <span className="truncate type-label-medium text-foreground">{item.name}</span>
+                        {itemHref ? (
+                          <a
+                            href={itemHref(item)}
+                            onClick={(e) => {
+                              if (!onOpenItem || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                              e.preventDefault();
+                              onOpenItem(item);
+                            }}
+                            className="truncate rounded-sm type-label-medium text-foreground underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                          >
+                            {item.name}
+                          </a>
+                        ) : (
+                          <span className="truncate type-label-medium text-foreground">{item.name}</span>
+                        )}
                         <span className="type-caption-regular text-muted-foreground">{item.sku}</span>
                       </div>
                     </div>
@@ -275,6 +296,12 @@ export function StockTableCard({ items, pageSize = 5, onAddItem, onExport, onIte
                         </DropdownMenuItem>
                         <DropdownMenuItem icon={<Icon name="arrows-left-right" />} onSelect={() => onItemAction?.("adjust", item)}>
                           Adjust stock
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          icon={<Icon name="arrow-square-out" />}
+                          onSelect={() => window.open(storeProductUrl(item.slug), "_blank", "noopener,noreferrer")}
+                        >
+                          View in store
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem variant="destructive" icon={<Icon name="trash" />} onSelect={() => onItemAction?.("delete", item)}>

@@ -29,6 +29,8 @@ import {
   useTheme,
 } from "@betterone/ui";
 import { Icon, type IconName } from "@betterone/ui/icons";
+import { STORE_URL } from "../../../shared/links";
+import { FeedbackButton } from "../../../shared/feedback";
 
 interface NavItem {
   label: string;
@@ -86,6 +88,18 @@ function NavContent({ currentPath, onNavigate }: { currentPath: string; onNaviga
             </SidebarMenu>
           </SidebarGroup>
         ))}
+        <SidebarGroup aria-label="Storefront">
+          <SidebarGroupLabel>Storefront</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild icon={<Icon name="storefront" />} count={<Icon name="arrow-square-out" />}>
+                <a href={STORE_URL} target="_blank" rel="noreferrer" onClick={onNavigate}>
+                  View store<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
       </nav>
     </>
   );
@@ -176,6 +190,7 @@ export function AppShell({ currentPath, breadcrumb, unreadNotifications = 0, chi
               })}
             </BreadcrumbList>
           </Breadcrumb>
+          <FeedbackButton app="inventory" compact />
           <div className="relative">
             <IconButton
               variant="ghost"

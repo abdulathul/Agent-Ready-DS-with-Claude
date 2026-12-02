@@ -41,6 +41,8 @@
     "build-storybook": "storybook build",
     "example:dashboard": "vite --config examples/inventory-dashboard/vite.config.ts",
     "example:dashboard:build": "vite build --config examples/inventory-dashboard/vite.config.ts",
+    "example:store": "vite --config examples/store-home/vite.config.ts",
+    "example:store:build": "vite build --config examples/store-home/vite.config.ts",
     "build": "vite build && tsx scripts/postbuild.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

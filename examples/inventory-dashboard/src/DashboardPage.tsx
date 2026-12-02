@@ -7,7 +7,7 @@ import { StockTableCard, type StockTableCardProps } from "./components/StockTabl
 
 export type DashboardState = { status: "loading" } | { status: "error"; retry: () => void } | { status: "ready"; data: DashboardData };
 
-export interface DashboardPageProps extends Pick<StockTableCardProps, "onAddItem" | "onExport" | "onItemAction"> {
+export interface DashboardPageProps extends Pick<StockTableCardProps, "onAddItem" | "onExport" | "onItemAction" | "itemHref"> {
   state: DashboardState;
   onNewStockEntry?: () => void;
   /** Link for "Review low stock items". */
